@@ -1,19 +1,27 @@
 ---
+import { contact, emailUrl, whatsappUrl } from '../data/contact';
+import { ui } from '../i18n/ui';
+
+const waEn = whatsappUrl(ui.en['bento.footer.cta.waMessage']);
+const waEs = whatsappUrl(ui.es['bento.footer.cta.waMessage']);
+const mail = emailUrl();
 ---
 <footer class="mt-20 mb-28 py-12 border-t border-[var(--card-border)]">
   <div class="max-w-[1200px] mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-8">
     <div class="space-y-2 text-center md:text-left">
-      <h3 class="text-2xl font-bold text-[var(--text-primary)] tracking-tighter">Lenin Sio</h3>
+      <h3 class="text-2xl font-bold text-[var(--text-primary)] tracking-tighter">{contact.name}</h3>
       <p class="text-sm text-[var(--text-secondary)]" data-i18n="footer.description">Web systems, landings, and e-commerce for real businesses.</p>
     </div>
 
     <div class="flex gap-8">
-      <a href="mailto:hello@lenin.dev" class="text-xs uppercase tracking-widest text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">Email</a>
+      <a href={waEn} target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-widest text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors" data-lang="en">WhatsApp</a>
+      <a href={waEs} target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-widest text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors hidden" data-lang="es">WhatsApp</a>
+      <a href={mail} class="text-xs uppercase tracking-widest text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">Email</a>
       <a href="https://github.com/leninsio" target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-widest text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">GitHub</a>
     </div>
 
     <p class="text-[10px] uppercase tracking-widest text-[var(--text-secondary)]/50">
-      © 2026 Lenin Sio. All rights reserved.
+      © 2026 {contact.name}. All rights reserved.
     </p>
   </div>
 </footer>
