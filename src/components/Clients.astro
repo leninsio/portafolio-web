@@ -1,0 +1,48 @@
+---
+import { clients } from '../data/clients';
+---
+
+<section id="clients" class="max-w-[1200px] mx-auto px-4 md:px-8 scroll-animate">
+  <div class="relative overflow-hidden rounded-bento border border-[var(--card-border)] bg-[var(--card-bg)] shadow-[var(--card-shadow)]">
+    {/* Soft brand wash */}
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-electric-blue/[0.07] via-transparent to-transparent"></div>
+    <div class="pointer-events-none absolute -top-24 -right-16 w-72 h-72 rounded-full bg-electric-blue/[0.10] blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-28 -left-10 w-80 h-80 rounded-full bg-electric-blue/[0.05] blur-3xl"></div>
+
+    <div class="relative px-6 py-10 md:px-10 md:py-12 space-y-10">
+      <div class="space-y-3 max-w-xl">
+        <p class="text-[10px] uppercase tracking-[0.25em] font-bold text-electric-blue" data-i18n="bento.clients.eyebrow">
+          Trusted by
+        </p>
+        <h2 class="text-4xl md:text-5xl font-bold text-gradient leading-tight" data-i18n="bento.clients.title">
+          Companies & Businesses
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+        {clients.map((client, index) => (
+          <div
+            class="client-tile group relative flex flex-col items-center justify-center gap-5 rounded-2xl border border-[var(--card-border)] bg-[var(--bg-main)]/80 backdrop-blur-sm px-4 py-8 min-h-[180px] md:min-h-[210px] transition-all duration-500 hover:-translate-y-1 hover:border-electric-blue/40 hover:shadow-[0_18px_40px_-24px_rgba(59,130,246,0.45)]"
+            style={`animation-delay: ${index * 80}ms`}
+          >
+            <div class="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-electric-blue/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+            <div class="h-24 md:h-28 w-full flex items-center justify-center px-2">
+              <img
+                src={client.logo}
+                alt={client.name}
+                loading="lazy"
+                class="max-h-20 md:max-h-24 max-w-[85%] w-auto object-contain transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+
+            <h3 class="text-xs md:text-sm font-bold text-[var(--text-primary)] leading-snug text-center tracking-tight px-1">
+              <span data-lang="en">{client.name}</span>
+              <span data-lang="es" class="hidden">{client.nameEs ?? client.name}</span>
+            </h3>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

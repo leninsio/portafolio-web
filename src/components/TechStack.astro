@@ -1,0 +1,28 @@
+---
+import { techStack } from '../data/tech';
+---
+
+<div class="md:col-span-full bento-card scroll-animate">
+  <div class="flex flex-wrap justify-center gap-2.5 md:gap-3">
+    {techStack.map((tech) => (
+      <div
+        class="group/tech inline-flex items-center gap-2.5 px-3.5 py-2.5 bg-[var(--bg-main)] border border-[var(--card-border)] rounded-xl text-xs text-[var(--text-primary)] font-medium hover:border-electric-blue/40 hover:-translate-y-0.5 transition-all"
+        title={tech.name}
+      >
+        <span
+          class="tech-logo w-4 h-4 shrink-0 bg-[var(--text-primary)] group-hover/tech:bg-electric-blue transition-colors"
+          style={`--tech-icon: url(${tech.icon})`}
+          aria-hidden="true"
+        ></span>
+        <span>{tech.name}</span>
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .tech-logo {
+    mask: var(--tech-icon) center / contain no-repeat;
+    -webkit-mask: var(--tech-icon) center / contain no-repeat;
+  }
+</style>

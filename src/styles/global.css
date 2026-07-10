@@ -113,3 +113,47 @@
   opacity: 1;
   transform: translateY(0);
 }
+
+.project-prose {
+  @apply text-[var(--text-secondary)] leading-relaxed space-y-4;
+}
+
+.project-prose :where(h2, h3, h4) {
+  @apply text-[var(--text-primary)] font-bold tracking-tight mt-8 mb-3 first:mt-0;
+}
+
+.project-prose h2 {
+  @apply text-2xl;
+}
+
+.project-prose h3 {
+  @apply text-xl;
+}
+
+.project-prose p {
+  @apply text-base md:text-lg leading-relaxed;
+}
+
+.project-prose ul {
+  @apply list-disc pl-5 space-y-2;
+}
+
+.project-prose ol {
+  @apply list-decimal pl-5 space-y-2;
+}
+
+.project-prose li {
+  @apply text-base md:text-lg leading-relaxed;
+}
+
+.project-prose strong {
+  @apply text-[var(--text-primary)] font-semibold;
+}
+
+.project-prose a {
+  @apply text-electric-blue underline underline-offset-4 hover:opacity-80 transition-opacity;
+}
+
+.project-prose code {
+  @apply text-sm px-1.5 py-0.5 rounded bg-[var(--bg-main)] border border-[var(--card-border)] text-[var(--text-primary)];
+}

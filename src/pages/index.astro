@@ -6,9 +6,16 @@ import Hero from '../components/Hero.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import Marquee from '../components/Marquee.astro';
 import Footer from '../components/Footer.astro';
+import TechStack from '../components/TechStack.astro';
+import Clients from '../components/Clients.astro';
 
 const allProjects = await getCollection('projects');
 const projects = allProjects.sort((a, b) => a.data.order - b.data.order);
+
+const socials = [
+  { name: 'GitHub', href: 'https://github.com/leninsio' },
+  { name: 'Email', href: 'mailto:hello@lenin.dev' },
+];
 ---
 
 <Layout title="Lenin - Full Stack AI Developer">
@@ -31,7 +38,7 @@ const projects = allProjects.sort((a, b) => a.data.order - b.data.order);
         {/* Stats Card */}
         <div class="md:col-span-4 bento-card flex items-center justify-around text-center scroll-animate">
           <div>
-            <span class="text-3xl font-bold text-[var(--text-primary)]">5+</span>
+            <span class="text-3xl font-bold text-[var(--text-primary)]">{projects.length}+</span>
             <p class="text-[10px] uppercase tracking-widest text-[var(--text-secondary)]" data-i18n="bento.stats.projects">SaaS Projects</p>
           </div>
           <div class="w-px h-12 bg-[var(--card-border)]"></div>
@@ -59,20 +66,23 @@ const projects = allProjects.sort((a, b) => a.data.order - b.data.order);
       <div class="flex justify-between items-end">
         <h2 class="text-4xl font-bold text-gradient" data-i18n="bento.projects.title">My Products</h2>
         <div class="hidden md:flex gap-2 text-[var(--text-secondary)] text-xs uppercase tracking-widest font-bold items-center">
-          <span class="p-2 border border-[var(--card-border)] rounded-full">←</span>
-          <span>Scroll</span>
-          <span class="p-2 border border-[var(--card-border)] rounded-full">→</span>
+          <button type="button" id="projects-prev" class="p-2 border border-[var(--card-border)] rounded-full hover:border-electric-blue hover:text-electric-blue transition-colors" aria-label="Previous projects">←</button>
+          <span data-i18n="bento.projects.scroll">Scroll</span>
+          <button type="button" id="projects-next" class="p-2 border border-[var(--card-border)] rounded-full hover:border-electric-blue hover:text-electric-blue transition-colors" aria-label="Next projects">→</button>
         </div>
       </div>
 
       <div class="fade-x-mask">
-        <div class="flex overflow-x-auto gap-4 no-scrollbar snap-x snap-mandatory pb-4">
+        <div id="projects-track" class="flex overflow-x-auto gap-4 no-scrollbar snap-x snap-mandatory pb-4">
           {projects.map((project) => (
             <ProjectCard 
               title={project.data.title}
               description={project.data.description}
+              descriptionEs={project.data.descriptionEs}
               tag={project.data.tag}
+              tagEs={project.data.tagEs}
               image={project.data.image}
+              href={`/projects/${project.id}`}
             />
           ))}
           {/* Minimal spacer */}
@@ -80,6 +90,8 @@ const projects = allProjects.sort((a, b) => a.data.order - b.data.order);
         </div>
       </div>
     </section>
+
+    <Clients />
 
     <div class="max-w-[1200px] mx-auto px-4 md:px-8">
       {/* 5. Main Bento Grid (Part 2) */}
@@ -89,8 +101,15 @@ const projects = allProjects.sort((a, b) => a.data.order - b.data.order);
         <div class="md:col-span-3 bento-card flex flex-col justify-between scroll-animate">
           <span class="text-[10px] uppercase tracking-widest text-[var(--text-secondary)]" data-i18n="bento.connect.label">Connect</span>
           <div class="flex gap-4">
-            {["GitHub", "LinkedIn", "Twitter"].map(social => (
-              <a href="#" class="text-sm font-bold text-[var(--text-primary)] hover:text-electric-blue transition-colors underline decoration-[var(--card-border)] underline-offset-4">{social}</a>
+            {socials.map((social) => (
+              <a
+                href={social.href}
+                target={social.href.startsWith('http') ? '_blank' : undefined}
+                rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                class="text-sm font-bold text-[var(--text-primary)] hover:text-electric-blue transition-colors underline decoration-[var(--card-border)] underline-offset-4"
+              >
+                {social.name}
+              </a>
             ))}
           </div>
         </div>
@@ -111,8 +130,8 @@ const projects = allProjects.sort((a, b) => a.data.order - b.data.order);
           <span class="text-[10px] uppercase tracking-wider text-[var(--text-secondary)]" data-i18n="bento.background.label">Background</span>
           <div class="space-y-4 text-left">
             <div>
-              <h5 class="text-[var(--text-primary)] font-medium" data-i18n="bento.edu.title">Computer Science Student</h5>
-              <p class="text-sm text-[var(--text-secondary)]" data-i18n="bento.edu.sub">Universidad Central de Venezuela</p>
+              <h5 class="text-[var(--text-primary)] font-medium" data-i18n="bento.edu.title">Informatics Student</h5>
+              <p class="text-sm text-[var(--text-secondary)]" data-i18n="bento.edu.sub">C.U.A.M.</p>
             </div>
             <div class="w-full h-px bg-[var(--card-border)]"></div>
             <div>
@@ -145,16 +164,10 @@ const projects = allProjects.sort((a, b) => a.data.order - b.data.order);
         </div>
 
         {/* Tech Stack Card */}
-        <div class="md:col-span-full bento-card scroll-animate">
-          <div class="flex flex-wrap justify-center gap-3">
-            {["Next.js", "Supabase", "TypeScript", "Tailwind", "Python", "FastAPI", "Docker", "PostgreSQL", "OpenAI", "LangChain"].map(tech => (
-              <span class="px-3 py-1.5 bg-[var(--bg-main)] border border-[var(--card-border)] rounded-lg text-xs text-[var(--text-primary)] font-medium">{tech}</span>
-            ))}
-          </div>
-        </div>
+        <TechStack />
 
-        {/* Final Call Card - New Vertical Centered Layout */}
-        <div class="md:col-span-full relative group scroll-animate">
+        {/* Final Call Card */}
+        <div id="contact" class="md:col-span-full relative group scroll-animate scroll-mt-28">
           <div class="absolute -inset-1 bg-gradient-to-b from-electric-blue to-royal-purple rounded-bento opacity-10 group-hover:opacity-30 blur-2xl transition-all duration-700"></div>
           
           <div class="relative bento-card flex flex-col items-center text-center py-20 px-6 overflow-hidden min-h-[500px] justify-center">
@@ -178,11 +191,11 @@ const projects = allProjects.sort((a, b) => a.data.order - b.data.order);
 
               {/* Main Content */}
               <div class="space-y-4">
-                <h3 class="text-5xl md:text-8xl font-black text-[var(--text-primary)] leading-[0.9] tracking-[ -0.05em]" data-i18n="bento.footer.cta.title">
+                <h3 class="text-5xl md:text-8xl font-black text-[var(--text-primary)] leading-[0.9] tracking-[-0.05em]" data-i18n="bento.footer.cta.title">
                   Let's Build Together
                 </h3>
                 <p class="text-lg md:text-xl text-[var(--text-secondary)] max-w-lg mx-auto leading-relaxed" data-i18n="bento.footer.cta.description">
-                  Turning complex ideas into high-performance products.
+                  Ready to turn your idea into a production-ready product.
                 </p>
               </div>
 
@@ -218,6 +231,16 @@ const projects = allProjects.sort((a, b) => a.data.order - b.data.order);
     }, observerOptions);
 
     document.querySelectorAll('.scroll-animate').forEach(el => observer.observe(el));
+
+    // Projects carousel controls
+    const track = document.getElementById('projects-track');
+    const scrollByCard = (direction: number) => {
+      if (!track) return;
+      const amount = Math.min(track.clientWidth * 0.85, 470);
+      track.scrollBy({ left: direction * amount, behavior: 'smooth' });
+    };
+    document.getElementById('projects-prev')?.addEventListener('click', () => scrollByCard(-1));
+    document.getElementById('projects-next')?.addEventListener('click', () => scrollByCard(1));
 
     // Time Clock
     function updateClock() {

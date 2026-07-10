@@ -1,0 +1,165 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import ProjectTech from '../../components/ProjectTech.astro';
+import { markdownToHtml } from '../../lib/markdown';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({
+    params: { id: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+
+const allProjects = await getCollection('projects');
+const related = allProjects
+  .filter((p) => p.id !== project.id)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+
+const { title, description, descriptionEs, tag, tagEs, image, url, repo, tech, bodyEs } = project.data;
+const descriptionEsResolved = descriptionEs ?? description;
+const tagEsResolved = tagEs ?? tag;
+const bodyEsHtml = bodyEs ? markdownToHtml(bodyEs) : '';
+---
+
+<Layout title={`${title} — Lenin`} description={description}>
+  <Navbar />
+
+  <main class="pt-28 pb-16 px-4 md:px-8">
+    <article class="max-w-[900px] mx-auto space-y-10">
+      <a
+        href="/#work"
+        class="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-[var(--text-secondary)] hover:text-electric-blue transition-colors"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+        </svg>
+        <span data-i18n="project.back">Back to projects</span>
+      </a>
+
+      <header class="space-y-6 scroll-animate visible">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-electric-blue px-3 py-1 rounded-full border border-electric-blue/30 bg-electric-blue/5">
+            <span data-lang="en">{tag}</span>
+            <span data-lang="es" class="hidden">{tagEsResolved}</span>
+          </span>
+        </div>
+
+        <h1 class="text-4xl md:text-6xl font-bold text-gradient tracking-tight leading-[1.05]">
+          {title}
+        </h1>
+
+        <p class="text-lg md:text-xl text-[var(--text-secondary)] leading-relaxed max-w-2xl">
+          <span data-lang="en">{description}</span>
+          <span data-lang="es" class="hidden">{descriptionEsResolved}</span>
+        </p>
+
+        {(url || repo) && (
+          <div class="flex flex-wrap gap-3 pt-2">
+            {url && (
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-6 py-3 bg-[var(--text-primary)] text-[var(--bg-main)] font-bold text-xs uppercase tracking-widest rounded-xl hover:bg-electric-blue hover:text-white transition-all"
+              >
+                <span data-i18n="project.live">Live demo</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H7M17 7V17" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                </svg>
+              </a>
+            )}
+            {repo && (
+              <a
+                href={repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-6 py-3 border border-[var(--card-border)] text-[var(--text-primary)] font-bold text-xs uppercase tracking-widest rounded-xl hover:border-electric-blue hover:text-electric-blue transition-all"
+              >
+                <span data-i18n="project.repo">View repo</span>
+              </a>
+            )}
+          </div>
+        )}
+      </header>
+
+      <div class="relative aspect-[16/9] rounded-bento overflow-hidden border border-[var(--card-border)] bg-[var(--card-bg)] scroll-animate visible">
+        <img
+          src={image}
+          alt={title}
+          class="w-full h-full object-cover"
+        />
+      </div>
+
+      {tech.length > 0 && <ProjectTech items={tech} />}
+
+      <section class="project-prose bento-card scroll-animate visible">
+        <div data-lang="en">
+          <Content />
+        </div>
+        {bodyEsHtml && (
+          <div data-lang="es" class="hidden" set:html={bodyEsHtml} />
+        )}
+      </section>
+
+      <section class="pt-4 scroll-animate visible">
+        <a
+          href="/#contact"
+          class="block bento-card text-center space-y-3 hover:border-electric-blue/40"
+        >
+          <p class="text-[10px] uppercase tracking-widest font-bold text-electric-blue" data-i18n="project.cta.label">
+            Interested?
+          </p>
+          <h3 class="text-2xl md:text-3xl font-bold text-[var(--text-primary)]" data-i18n="project.cta.title">
+            Let's build something similar
+          </h3>
+          <p class="text-sm text-[var(--text-secondary)]" data-i18n="project.cta.description">
+            Tell me about your product idea and we can ship it.
+          </p>
+        </a>
+      </section>
+    </article>
+
+    {related.length > 0 && (
+      <section class="max-w-[1200px] mx-auto mt-20 space-y-8">
+        <h2 class="text-3xl font-bold text-gradient" data-i18n="project.related">
+          More projects
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {related.map((item) => (
+            <ProjectCard
+              title={item.data.title}
+              description={item.data.description}
+              descriptionEs={item.data.descriptionEs}
+              tag={item.data.tag}
+              tagEs={item.data.tagEs}
+              image={item.data.image}
+              href={`/projects/${item.id}`}
+              compact
+            />
+          ))}
+        </div>
+      </section>
+    )}
+  </main>
+
+  <Footer />
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.scroll-animate').forEach((el) => observer.observe(el));
+  </script>
+</Layout>

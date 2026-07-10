@@ -1,0 +1,42 @@
+---
+import { withTechIcons } from '../data/tech';
+
+interface Props {
+  items: string[];
+}
+
+const { items } = Astro.props;
+const techItems = withTechIcons(items);
+---
+
+{techItems.length > 0 && (
+  <section class="space-y-4 scroll-animate visible">
+    <h2 class="text-[10px] uppercase tracking-widest font-bold text-[var(--text-secondary)]" data-i18n="project.tech">
+      Tech stack
+    </h2>
+    <div class="flex flex-wrap gap-2.5">
+      {techItems.map((tech) => (
+        <div
+          class="group/tech inline-flex items-center gap-2 px-3 py-2 bg-[var(--card-bg)] border border-[var(--card-border)] rounded-xl text-xs text-[var(--text-primary)] font-medium hover:border-electric-blue/40 transition-all"
+          title={tech.name}
+        >
+          {tech.icon ? (
+            <span
+              class="tech-logo w-4 h-4 shrink-0 bg-[var(--text-primary)] group-hover/tech:bg-electric-blue transition-colors"
+              style={`--tech-icon: url(${tech.icon})`}
+              aria-hidden="true"
+            ></span>
+          ) : null}
+          <span>{tech.name}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .tech-logo {
+    mask: var(--tech-icon) center / contain no-repeat;
+    -webkit-mask: var(--tech-icon) center / contain no-repeat;
+  }
+</style>
