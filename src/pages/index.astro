@@ -65,12 +65,20 @@ const socials = [
     </div>
 
     <section id="work" class="space-y-8 max-w-[1200px] mx-auto px-4 md:px-8">
-      <div class="flex justify-between items-end">
+      <div class="flex justify-between items-end gap-4">
         <h2 class="text-4xl font-bold text-gradient" data-i18n="bento.projects.title">Selected work</h2>
-        <div class="hidden md:flex gap-2 text-[var(--text-secondary)] text-xs uppercase tracking-widest font-bold items-center">
-          <button type="button" id="projects-prev" class="p-2 border border-[var(--card-border)] rounded-full hover:border-electric-blue hover:text-electric-blue transition-colors" aria-label="Previous projects">←</button>
-          <span data-i18n="bento.projects.scroll">Scroll</span>
-          <button type="button" id="projects-next" class="p-2 border border-[var(--card-border)] rounded-full hover:border-electric-blue hover:text-electric-blue transition-colors" aria-label="Next projects">→</button>
+        <div class="flex gap-2 text-[var(--text-secondary)] text-xs uppercase tracking-widest font-bold items-center shrink-0">
+          <button type="button" id="projects-prev" class="p-2.5 md:p-2 border border-[var(--card-border)] rounded-full bg-[var(--card-bg)] hover:border-electric-blue hover:text-electric-blue transition-colors active:scale-95" aria-label="Previous projects">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <span class="hidden sm:inline" data-i18n="bento.projects.scroll">Scroll</span>
+          <button type="button" id="projects-next" class="p-2.5 md:p-2 border border-[var(--card-border)] rounded-full bg-[var(--card-bg)] hover:border-electric-blue hover:text-electric-blue transition-colors active:scale-95" aria-label="Next projects">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
         </div>
       </div>
 
@@ -146,7 +154,6 @@ const socials = [
           <div class="space-y-3">
             {[
               { title: "Ultimate AI: Software Asistido por IA", issuer: "TodoCode" },
-              { title: "Master en Antigravity: IA y Vibe Coding", issuer: "Udemy | Víctor Robles" },
               { title: "Python Master: +20 Real Projects", issuer: "Udemy | .NET University" },
               { title: "Desarrollo Web Completo (JS, PHP, MySQL)", issuer: "Udemy | Juan Pablo De la torre" },
               { title: "Iniciación al Desarrollo con IA", issuer: "BIG school | MoureDev" }

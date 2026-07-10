@@ -7,8 +7,10 @@ export const defaultLang = 'en';
 
 export const ui = {
   en: {
+    'nav.home': 'Home',
     'nav.work': 'Work',
-    'nav.contact': 'Contact',
+    'nav.clients': 'Clients',
+    'nav.contact': 'WhatsApp',
     'nav.hire': 'Hire',
     'hero.status': 'Available for new projects',
     'hero.title': "Hi, I'm Lenin.",
@@ -76,8 +78,10 @@ export const ui = {
     'project.cta.description': 'Tell me about your web product idea and we can ship it.',
   },
   es: {
+    'nav.home': 'Inicio',
     'nav.work': 'Proyectos',
-    'nav.contact': 'Contacto',
+    'nav.clients': 'Clientes',
+    'nav.contact': 'WhatsApp',
     'nav.hire': 'Contratar',
     'hero.status': 'Disponible para nuevos proyectos',
     'hero.title': 'Hola, soy Lenin.',
