@@ -1,0 +1,147 @@
+---
+const steps = [
+  {
+    n: '01',
+    title: 'bento.how.step1.title',
+    desc: 'bento.how.step1.desc',
+    fallbackTitle: 'Discovery',
+    fallbackDesc: 'We map your business flows, goals, and what the web product must do day to day.',
+  },
+  {
+    n: '02',
+    title: 'bento.how.step2.title',
+    desc: 'bento.how.step2.desc',
+    fallbackTitle: 'Build',
+    fallbackDesc: 'I design and ship the web system, landing, or store — clear UI, solid data, production-ready.',
+  },
+  {
+    n: '03',
+    title: 'bento.how.step3.title',
+    desc: 'bento.how.step3.desc',
+    fallbackTitle: 'Launch & support',
+    fallbackDesc: 'Deploy, handoff, and iterate so your team can run the product with confidence.',
+  },
+];
+
+const offers = [
+  {
+    title: 'bento.offer.systems.title',
+    desc: 'bento.offer.systems.desc',
+    ft: 'Business web systems',
+    fd: 'Internal panels, cash desks, inventory, and ops workflows that run in the browser.',
+    icon: 'systems',
+  },
+  {
+    title: 'bento.offer.landing.title',
+    desc: 'bento.offer.landing.desc',
+    ft: 'Landing pages',
+    fd: 'Fast, clear marketing sites that explain your offer and convert visitors.',
+    icon: 'landing',
+  },
+  {
+    title: 'bento.offer.ecom.title',
+    desc: 'bento.offer.ecom.desc',
+    ft: 'E-commerce & boutique',
+    fd: 'Online stores and admin suites for catalogs, stock, and real sales flows.',
+    icon: 'ecom',
+  },
+];
+---
+
+<section class="max-w-[1200px] mx-auto px-4 md:px-8 space-y-16 md:space-y-20 scroll-animate">
+  {/* Process */}
+  <div class="space-y-8 md:space-y-10">
+    <div class="space-y-3 max-w-xl">
+      <p class="text-[10px] uppercase tracking-[0.25em] font-bold text-electric-blue" data-i18n="bento.how.eyebrow">
+        Process
+      </p>
+      <h2 class="text-4xl md:text-5xl font-bold text-gradient leading-tight" data-i18n="bento.how.title">
+        How I work
+      </h2>
+    </div>
+
+    <div class="relative overflow-hidden rounded-bento border border-[var(--card-border)] bg-[var(--card-bg)] shadow-[var(--card-shadow)]">
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-electric-blue/[0.06] via-transparent to-transparent"></div>
+      <div class="pointer-events-none absolute -top-20 right-0 w-64 h-64 rounded-full bg-electric-blue/[0.08] blur-3xl"></div>
+
+      <ol class="relative grid grid-cols-1 md:grid-cols-3">
+        {steps.map((step, index) => (
+          <li class:list={[
+            'relative p-7 md:p-9 space-y-5',
+            index < steps.length - 1 && 'border-b md:border-b-0 md:border-r border-[var(--card-border)]',
+          ]}>
+            {/* Connector dot on desktop */}
+            {index < steps.length - 1 && (
+              <span class="hidden md:block absolute top-11 -right-1.5 z-10 w-3 h-3 rounded-full bg-[var(--card-bg)] border-2 border-electric-blue/50" aria-hidden="true"></span>
+            )}
+
+            <span class="block text-5xl md:text-6xl font-black tracking-tighter text-electric-blue/20 leading-none select-none">
+              {step.n}
+            </span>
+
+            <div class="space-y-3">
+              <h3 class="text-xl md:text-2xl font-bold text-[var(--text-primary)]" data-i18n={step.title}>
+                {step.fallbackTitle}
+              </h3>
+              <p class="text-sm md:text-[15px] text-[var(--text-secondary)] leading-relaxed" data-i18n={step.desc}>
+                {step.fallbackDesc}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+
+  {/* Offers */}
+  <div class="space-y-8 md:space-y-10">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+      <div class="space-y-3 max-w-xl">
+        <p class="text-[10px] uppercase tracking-[0.25em] font-bold text-electric-blue" data-i18n="bento.offer.eyebrow">
+          What I build
+        </p>
+        <h2 class="text-4xl md:text-5xl font-bold text-gradient leading-tight" data-i18n="bento.offer.title">
+          Web offers
+        </h2>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
+      {offers.map((offer) => (
+        <article class="group relative overflow-hidden rounded-bento border border-[var(--card-border)] bg-[var(--card-bg)] p-7 md:p-8 min-h-[240px] flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-electric-blue/40 hover:shadow-[0_20px_40px_-28px_rgba(59,130,246,0.45)]">
+          <div class="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-electric-blue/0 via-electric-blue/60 to-electric-blue/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          <div class="pointer-events-none absolute -bottom-16 -right-10 w-40 h-40 rounded-full bg-electric-blue/[0.06] blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+
+          <div class="relative space-y-5">
+            <div class="w-11 h-11 rounded-xl border border-[var(--card-border)] bg-[var(--bg-main)] flex items-center justify-center text-electric-blue transition-colors duration-300 group-hover:border-electric-blue/40 group-hover:bg-electric-blue/10">
+              {offer.icon === 'systems' && (
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                </svg>
+              )}
+              {offer.icon === 'landing' && (
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25H12" />
+                </svg>
+              )}
+              {offer.icon === 'ecom' && (
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+                </svg>
+              )}
+            </div>
+
+            <div class="space-y-3">
+              <h3 class="text-xl font-bold text-[var(--text-primary)] tracking-tight" data-i18n={offer.title}>
+                {offer.ft}
+              </h3>
+              <p class="text-sm text-[var(--text-secondary)] leading-relaxed" data-i18n={offer.desc}>
+                {offer.fd}
+              </p>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

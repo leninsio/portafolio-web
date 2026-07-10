@@ -1,7 +1,7 @@
 ---
 title: "App Divisas"
-description: "Enterprise currency exchange platform with real-time tracking and automated reporting."
-descriptionEs: "Plataforma empresarial de cambio de divisas con seguimiento en tiempo real y reportes automatizados."
+description: "Enterprise web platform for currency exchange desks — live tracking, reporting, and day-to-day ops in the browser."
+descriptionEs: "Plataforma web empresarial para mesas de cambio — seguimiento en vivo, reportes y operación diaria en el navegador."
 tag: "B2B Platform"
 tagEs: "Plataforma B2B"
 image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCLSiLOx2iKcFbcIcrecYi7dKtLshSFSQXQZA3mB-cVbhaKCPmk1_utbowaXwtRzAj173NhqdhN1nQZAVRoMXwyXReo0bg0cFmE57jl9tzlIBo3AjktHKnJBMU59ivLfKqGXzfsqq0dbrd0um-7DJo7rHRAHRPrqAPDraPRsGhoA2Gng0j20aucMmoXxyg4zRmzqBoE0_zx6oORl2x_lqXetnv5rujw8JiFKgzSSgIbYjz9ID7BiRzR9wias50r3aFflWgDU-0Jwec"
@@ -11,31 +11,33 @@ colSpan: 2
 rowSpan: 2
 order: 2
 url: "https://app-divisas.vercel.app"
+highlight: "Web desk for live FX & metal ops"
+highlightEs: "Mesa web para ops de divisas y metales"
 bodyEs: |
-  ### Operaciones de cambio bajo control
+  ### Problema
+  Las mesas de alto volumen necesitaban tasas, flujo de caja y reportes en un solo sistema web — sin hojas sueltas ni herramientas fragmentadas.
 
-  App Divisas es una plataforma B2B de cambio de divisas para mesas de alto volumen que necesitan tasas en vivo, flujo de caja auditable y reportes repetibles.
+  ### Solución
+  Plataforma web B2B: paneles operativos en el navegador, seguimiento de compra/venta e inventario, reportes para cerradores y gerencia, flujos por rol.
 
-  **Qué resuelve**
-  - Seguimiento en tiempo real de operaciones de compra/venta e inventario por metal/divisa
-  - Reportes automatizados para cerradores, gerentes y conciliación diaria
-  - Flujos por rol que mantienen a los operadores rápidos sin perder trazabilidad
+  ### Resultado
+  Sistema web en producción para operación diaria de mesas — el equipo trabaja desde un solo lugar, con historial y conciliación alineados al negocio.
 
   **Enfoque técnico**
-  - Arquitectura SPA con sync en vivo para paneles operativos
-  - Historial y cálculos de resumen alineados a reglas de negocio
-  - Listo para desplegar en Vercel e iterar con clientes en producción
+  - SPA con sync en vivo para paneles
+  - Historial y resúmenes según reglas de negocio
+  - Deploy en Vercel para iterar con clientes reales
 ---
-### Exchange operations, under control
+### Problem
+High-volume desks needed rates, cashflow, and reporting in one web system — not scattered sheets and tools.
 
-App Divisas is a B2B currency exchange platform built for high-volume desks that need live rates, accountable cashflow, and repeatable reporting.
+### Solution
+A B2B web platform: browser ops panels, buy/sell and inventory tracking, reporting for closers and managers, role-aware workflows.
 
-**What it solves**
-- Real-time tracking of buy/sell operations and inventory by metal/currency
-- Automated reporting for closers, managers, and daily reconciliation
-- Role-aware workflows that keep operators fast without losing auditability
+### Result
+Production web system for daily desk operations — the team works from one place, with history and reconciliation aligned to the business.
 
 **Technical approach**
-- SPA architecture with live data sync for operational panels
-- Structured history and summary calculations aligned to business rules
-- Deployment-ready on Vercel for rapid iteration with production clients
+- SPA with live sync for operational panels
+- History and summaries tied to business rules
+- Vercel deploy for iteration with real clients
